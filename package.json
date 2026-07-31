@@ -3,12 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "smoke:overpass": "tsx --env-file-if-exists=.env.local scripts/overpass-smoke.ts",
+    "smoke:website": "tsx --env-file-if-exists=.env.local scripts/check-website-smoke.ts",
+    "smoke:leads": "tsx --env-file-if-exists=.env.local scripts/leads-smoke.ts",
+    "smoke:store": "tsx --env-file-if-exists=.env.local scripts/store-smoke.ts",
+    "smoke:actions": "tsx --env-file-if-exists=.env.local scripts/server-actions-smoke.ts",
+    "smoke:csv": "tsx scripts/csv-smoke.ts",
+    "smoke:places": "tsx --env-file-if-exists=.env.local scripts/places-smoke.ts",
+    "smoke:rate-limit": "tsx scripts/rate-limit-smoke.ts",
+    "verify": "npm run lint && tsc --noEmit && npm run build && npm run smoke:csv && npm run smoke:rate-limit && npm run smoke:places && npm run smoke:actions"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.111.0",
     "next": "16.2.12",
     "react": "19.2.4",
     "react-dom": "19.2.4"
@@ -21,6 +32,10 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
+  },
+  "optionalDependencies": {
+    "@next/swc-win32-x64-msvc": "^16.2.12"
   }
 }
